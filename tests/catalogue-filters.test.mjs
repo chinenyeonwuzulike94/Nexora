@@ -25,3 +25,15 @@ test('sorts by rating, year and actual catalogue-added timestamp',()=>{
   const added=[{id:'old',createdAt:'2025-01-01'},{id:'new',createdAt:'2026-02-01'}];
   assert.deepEqual(filterCatalogue(added,{sort:'recently-added'}).map(item=>item.id),['new','old']);
 });
+
+test('trending and popularity rankings use only positive recorded viewer counts',()=>{
+  const titlesWithActivity=[
+    {id:'old',trendScore:0,popularityScore:5},
+    {id:'new',trendScore:3,popularityScore:2},
+    {id:'none',trendScore:0,popularityScore:0},
+    {id:'other',trendScore:1,popularityScore:8}
+  ];
+  assert.deepEqual(filterCatalogue(titlesWithActivity,{sort:'trending'}).map(item=>item.id),['new','other']);
+  assert.deepEqual(filterCatalogue(titlesWithActivity,{sort:'popularity'}).map(item=>item.id),['other','old','new']);
+  assert.deepEqual(filterCatalogue(titlesWithActivity,{sort:'trending',genre:'Horror'}),[]);
+});
