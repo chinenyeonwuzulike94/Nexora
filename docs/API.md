@@ -11,7 +11,7 @@ Base path: `/api`. Responses use JSON unless a route streams a media asset. Muta
 | POST | `/api/admin/home-sections` | Admin or catalogue editor only. Save a complete reordered list of all available Phase 1 homepage section keys. |
 | GET | `/api/movies?q=&genre=&type=&year=&language=&country=&sort=` | Search and filter the seeded catalogue plus published, rights-cleared database titles for the request territory. Genres may be comma-separated; `Sci-Fi` and `Science Fiction` match each other. `sort=rating`, `sort=year`, and `sort=recently-added` use available rating, release-year, and catalogue-created metadata. |
 | GET | `/api/movie?id={id}` | Compatibility route for one movie; delegates to the movie detail route. |
-| GET | `/api/movies/{id}` | Return one seeded title or a published database title currently licensed in the request territory. Series responses include ordered seasons and episode metadata. |
+| GET | `/api/movies/{id}` | Return one seeded title or a published database title currently licensed in the request territory. Database title details include available runtime, age classification, language, country, director, cast, backdrop and YouTube trailer ID; series responses also include ordered seasons and episode metadata. |
 | GET | `/api/content/{id}/playback` | Return playable assets only when active demo playback rights cover the detected territory and a ready open-film asset exists. |
 | GET | `/api/playback?id={id}` | Compatibility route for the playback endpoint. |
 
@@ -68,7 +68,7 @@ All routes below require an authenticated account with the appropriate role stor
 | Method | Path | Role | Behavior |
 |---|---|---|---|
 | GET | `/api/admin/content` | Admin, catalogue editor, rights manager | List catalogue records and their rights. |
-| POST | `/api/admin/content` | Admin, catalogue editor | Create a draft movie or series record with up to 10 comma-separated genres, ISO language and production-country codes, synopsis, release year, and an optional poster URL restricted to approved HTTPS hosts. |
+| POST | `/api/admin/content` | Admin, catalogue editor | Create a draft movie or series record with genres, language and country, runtime, age classification, director, cast, synopsis, backdrop and poster URLs from approved HTTPS hosts, and an optional YouTube video ID for its trailer. |
 | POST | `/api/admin/content/{id}/seasons` | Admin, catalogue editor | Add a season to a series with `{ "seasonNumber", "title", "synopsis" }`; season numbers cannot repeat within a series. |
 | POST | `/api/admin/content/{id}/seasons/{seasonId}/episodes` | Admin, catalogue editor | Add an episode with `{ "episodeNumber", "title", "synopsis", "runtimeSeconds" }`; episode numbers cannot repeat within a season. |
 | POST | `/api/admin/content?action=rights&id={id}` | Admin, rights manager | Add a pending rights record with territory, agreement reference, dates and SVOD/AVOD flags. |

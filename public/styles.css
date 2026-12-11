@@ -826,3 +826,8 @@ body{background:var(--bg);color:var(--text)}
 .homepage-order-list li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text)}
 .homepage-order-controls{display:flex;gap:7px;flex:none}.homepage-order-controls button{min-width:38px}.homepage-order-controls button:disabled{opacity:.4;cursor:not-allowed}
 .homepage-order-manager{margin:0 0 34px}
+
+/* Additional film and series detail metadata */
+.detail-locale{margin:-12px 0 18px;color:var(--muted);font-size:13px}
+.detail-credits{display:grid;gap:7px;margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.6}
+.detail-credits p{margin:0}.detail-credits strong{color:var(--text);margin-right:8px}

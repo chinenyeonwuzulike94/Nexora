@@ -27,9 +27,9 @@ Live broadcasting and AI video generation are Phase 4. International expansion i
 
 ## Data model and migrations
 
-`migrations/001_phase1_schema.sql` defines users, sessions, profiles, staff roles, content, rights, playback asset metadata, genres, watchlists, and watch history. Apply `migrations/002_rights_audit.sql` next for licence review history, then `migrations/003_streaming_extensions.sql` for series metadata, season and episode records, and the authorised open-film sample. The review status update and audit insert are performed together so a status change cannot succeed without its history event.
+`migrations/001_phase1_schema.sql` defines users, sessions, profiles, staff roles, content, rights, playback asset metadata, genres, watchlists, and watch history. Apply `002_rights_audit.sql` for licence review history, `003_streaming_extensions.sql` for series metadata and the authorised open-film sample, `004_homepage_sections.sql` and `005_homepage_trending_section.sql` for saved homepage ordering, then `006_title_details.sql` for runtime, director, cast, backdrop, and trailer metadata. Age classification and language/country columns are included in migration 003. The review status update and audit insert are performed together so a status change cannot succeed without its history event.
 
-The `db/migrations/` SQL files are an older, separate schema snapshot. Do not apply them alongside the canonical ordered `migrations/001`, `002`, and `003` sequence; the required Phase 1 additions are now covered by that sequence.
+The `db/migrations/` SQL files are an older, separate schema snapshot. Do not apply them alongside the canonical ordered `migrations/001` through `006` sequence; the required Phase 1 additions are covered by the canonical ordered `migrations/001` through `006` sequence.
 
 ## Integration boundaries and launch requirements
 
